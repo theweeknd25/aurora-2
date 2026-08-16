@@ -21,19 +21,20 @@ export function Button({
 }: ButtonProps) {
   const classes =
     variant === "primary"
-      ? "inline-flex min-h-12 items-center justify-center rounded-xl bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e3c15a] hover:shadow-xl hover:shadow-yellow-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+      ? "inline-flex min-h-11 items-center justify-center rounded-full bg-[#0071E3] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0077ED] hover:shadow-lg hover:shadow-blue-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
       : variant === "outline"
-      ? "inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-transparent px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-      : "inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-8 py-4 font-semibold text-white backdrop-blur transition-all duration-300 hover:bg-white hover:text-[#0F172A]";
+        ? "inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#1D1D1F] transition-all duration-300 hover:border-[#0071E3] hover:bg-blue-50 hover:text-[#0071E3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3]"
+        : "inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#1D1D1F] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0071E3] hover:bg-blue-50 hover:text-[#0071E3]";
 
   const disabledClasses = disabled
-    ? "cursor-not-allowed opacity-60 pointer-events-none"
+    ? "pointer-events-none cursor-not-allowed opacity-60"
     : "";
 
   if (href) {
     return (
       <a
         href={disabled ? undefined : href}
+        onClick={onClick}
         aria-disabled={disabled}
         className={`${classes} ${disabledClasses} ${className}`}
       >

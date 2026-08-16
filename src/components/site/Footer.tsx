@@ -1,14 +1,19 @@
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
+
 import { company } from "@/config/company";
 import { siteContent } from "@/config/content";
 import { navigation } from "@/config/navigation";
 
 export function Footer() {
+  const hasInstagram = Boolean(company.instagram);
+  const hasFacebook = Boolean(company.facebook);
+  const hasRegistration = Boolean(company.mahaReraNumber);
+
   return (
-    <footer className="bg-[#0b1120] text-white">
+    <footer className="bg-[#1D1D1F] text-white">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <div className="grid gap-7 py-9 sm:py-12 lg:grid-cols-[1.2fr_.7fr_.7fr] lg:gap-10">
+        <div className="grid gap-7 py-10 sm:py-14 lg:grid-cols-[1.2fr_.7fr_.7fr] lg:gap-10">
           <div>
             <a
               href="#home"
@@ -17,7 +22,7 @@ export function Footer() {
               {company.name}
             </a>
 
-            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400 sm:mt-3">
+            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-300 sm:mt-3">
               {company.tagline}
             </p>
 
@@ -26,9 +31,9 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 lg:contents">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#D4AF37] sm:text-xs">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-5 lg:contents">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-blue-300 sm:text-xs">
                 Explore
               </p>
 
@@ -37,7 +42,7 @@ export function Footer() {
                   <a
                     key={link.label}
                     href={link.href}
-                    className="text-sm text-slate-300 transition hover:text-white"
+                    className="text-sm text-slate-300 transition hover:text-[#65A9F3]"
                   >
                     {link.label}
                   </a>
@@ -45,55 +50,61 @@ export function Footer() {
               </nav>
             </div>
 
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#D4AF37] sm:text-xs">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[.18em] text-blue-300 sm:text-xs">
                 Connect
               </p>
 
               <div className="mt-3 grid gap-2.5 text-sm text-slate-300 sm:mt-4 sm:gap-3">
                 <a
                   href={`tel:${company.phone}`}
-                  className="flex items-center gap-2 transition hover:text-white"
+                  className="flex min-w-0 items-center gap-2 transition hover:text-[#65A9F3]"
                 >
                   <Phone size={15} className="shrink-0" />
-                  {company.phone}
+                  <span>{company.phone}</span>
                 </a>
 
                 <a
                   href={`mailto:${company.email}`}
-                  className="flex items-center gap-2 break-all transition hover:text-white"
+                  className="flex min-w-0 items-center gap-2 transition hover:text-[#65A9F3]"
                 >
                   <Mail size={15} className="shrink-0" />
-                  {company.email}
+                  <span className="min-w-0 break-all">{company.email}</span>
                 </a>
 
-                <div className="flex items-center gap-2 pt-1">
-  <a
-    href={company.instagram}
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Instagram"
-    className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-slate-300 transition-all duration-300 hover:border-transparent hover:bg-[linear-gradient(135deg,#833AB4_0%,#FD1D1D_52%,#FCAF45_100%)] hover:text-white"
-  >
-    <FaInstagram size={17} />
-  </a>
+                {(hasInstagram || hasFacebook) && (
+                  <div className="flex items-center gap-2 pt-1">
+                    {hasInstagram && (
+                      <a
+                        href={company.instagram}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Instagram"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-slate-300 transition-all duration-300 hover:border-transparent hover:bg-[linear-gradient(135deg,#833AB4_0%,#FD1D1D_52%,#FCAF45_100%)] hover:text-white"
+                      >
+                        <FaInstagram size={17} />
+                      </a>
+                    )}
 
-  <a
-    href={company.facebook}
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Facebook"
-    className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-slate-300 transition-all duration-300 hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white"
-  >
-    <FaFacebookF size={16} />
-  </a>
-</div>
+                    {hasFacebook && (
+                      <a
+                        href={company.facebook}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Facebook"
+                        className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-slate-300 transition-all duration-300 hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white"
+                      >
+                        <FaFacebookF size={16} />
+                      </a>
+                    )}
+                  </div>
+                )}
 
                 <a
                   href="#contact"
-                  className="mt-1 flex items-center gap-2 font-medium text-[#D4AF37]"
+                  className="mt-1 flex items-center gap-2 font-medium text-[#65A9F3] transition hover:text-white"
                 >
-                  Book a consultation <ArrowUpRight size={15} />
+                  Start a conversation <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
@@ -106,7 +117,12 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </span>
-          <span>MahaRERA: {company.mahaReraNumber}</span>
+
+          <span>
+            {hasRegistration
+              ? `MahaRERA: ${company.mahaReraNumber}`
+              : `${company.city} Property Advisory`}
+          </span>
         </div>
       </div>
     </footer>

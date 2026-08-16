@@ -1,21 +1,22 @@
 // ===============================================
-// MONARCH v1.0.0
-// Agastya Elite Estate
+// AURORA v0.1.0
+// Harsh Prop
 // Business Configuration
 // ===============================================
 
 export const company = {
   // Business
-  name: "Agastya Elite Estate",
-  tagline: "Verified Properties. Trusted Guidance.",
+  name: "Harsh Prop",
+  tagline: "Thoughtful Property Decisions.",
 
-  // Registration 
-  mahaReraNumber: "A031262501593",
+  // Registration
+  // Add the actual MahaRERA number only when available.
+  mahaReraNumber: "To be updated",
 
-  // Contact 
-  phone: "+917249563181",
-  whatsapp: "917249563181",
-  email: "agastyaeliteestate@gmail.com",
+  // Contact
+  phone: "+919322615252",
+  whatsapp: "919322615252",
+  email: "harsh.pawar2524@outlook.com",
 
   // Address
   city: "Pune",
@@ -23,25 +24,26 @@ export const company = {
   country: "India",
 
   // Website Assets
+  // These will be replaced with AURORA / Harsh Prop assets next.
   logo: "images/logo.png",
   favicon: "favicon.ico",
-  certificate: "certificate/download.pdf",
-  verificationQR: "images/myqr.png",
+  certificate: "https://maharera.maharashtra.gov.in/",
+  verificationQR: "",
 
   // Google Sheets
-  // Deploy the supplied Apps Script as a Web App and paste its /exec URL here.
-  googleAppsScriptUrl:
-    "https://script.google.com/macros/s/AKfycbziW7rQza05q82q_bXT_B0sL_SPR7ySpRi3JBEZgZBoIJ1Nrso-brlWrWnnMi1drbw/exec",
+  // Keep blank until Harsh Prop's sample Google Sheet + Apps Script is connected.
+  googleAppsScriptUrl: "",
 
   // Social
-  instagram: "https://www.instagram.com/agastya.elite.estate/",
-  facebook: "https://www.facebook.com/profile.php?id=61578339357116",
+  // Add actual Harsh Prop profile links when created.
+  instagram: "",
+  facebook: "",
   linkedin: "",
   youtube: "",
 
-  // Theme
-  primaryColor: "#0F172A",
-  accentColor: "#D4AF37",
+  // AURORA Theme — Apple-inspired minimal
+  primaryColor: "#1D1D1F",
+  accentColor: "#0071E3",
 
   workingHours: "09:00 AM - 08:00 PM",
 };

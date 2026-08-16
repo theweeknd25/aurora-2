@@ -1,14 +1,14 @@
 export const stats = [
   {
-    number: "25+",
-    label: "Verified Projects",
+    number: "Pune",
+    label: "Local market focus",
   },
   {
-    number: "100%",
-    label: "MahaRERA Compliance",
+    number: "1:1",
+    label: "Personal guidance",
   },
   {
-    number: "Expert",
-    label: "Property Guidance",
+    number: "Clear",
+    label: "Decision support",
   },
 ];

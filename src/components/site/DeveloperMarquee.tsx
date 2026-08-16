@@ -2,57 +2,26 @@ import { developers } from "@/config/developers";
 
 export function DeveloperMarquee() {
   return (
-    <section className="overflow-hidden bg-slate-50 py-12">
-      {/* Heading */}
+    <section className="overflow-hidden border-y border-slate-100 bg-white py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-5 text-center sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-500">
-          Trusted Developer Partners
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#0071E3] sm:text-xs">
+          Explore leading names
         </p>
+
+        <h2 className="mt-3 text-2xl font-semibold tracking-[-.03em] text-[#1D1D1F] sm:text-3xl">
+          Developer brands worth exploring
+        </h2>
       </div>
 
-      {/* Logo Marquee */}
-      <div className="mt-10 overflow-hidden">
+      <div className="mt-7 overflow-hidden sm:mt-9">
         <div className="marquee">
           <div className="marquee-track">
             {[...developers, ...developers].map((developer, index) => (
               <div
                 key={`${developer.name}-${index}`}
-                className="
-                  flex
-                  h-24
-                  w-44
-                  shrink-0
-                  items-center
-                  justify-center
-                  px-3
-                  sm:h-28
-                  sm:w-56
-                  sm:px-5
-                "
+                className="flex h-20 w-36 shrink-0 items-center justify-center px-2 sm:h-24 sm:w-48 sm:px-3"
               >
-                {/* Logo Card */}
-                <div
-                  className="
-                    flex
-                    h-16
-                    w-36
-                    items-center
-                    justify-center
-                    rounded-xl
-                    border
-                    border-slate-200
-                    bg-white
-                    px-4
-                    shadow-sm
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:shadow-md
-                    sm:h-20
-                    sm:w-44
-                    sm:rounded-2xl
-                  "
-                >
+                <div className="flex h-14 w-32 items-center justify-center rounded-2xl border border-slate-200 bg-[#FBFBFD] px-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-lg hover:shadow-blue-950/5 sm:h-16 sm:w-40">
                   <img
                     src={developer.logo}
                     alt={`${developer.name} logo`}
@@ -60,16 +29,7 @@ export function DeveloperMarquee() {
                     decoding="async"
                     width={160}
                     height={80}
-                    className="
-                      max-h-12
-                      max-w-full
-                      object-contain
-                      opacity-90
-                      transition-transform
-                      duration-300
-                      hover:scale-105
-                      sm:max-h-14
-                    "
+                    className="max-h-10 max-w-full object-contain opacity-80 grayscale transition-all duration-300 hover:scale-105 hover:grayscale-0 sm:max-h-11"
                   />
                 </div>
               </div>

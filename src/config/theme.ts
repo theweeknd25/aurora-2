@@ -1,14 +1,18 @@
 // ===============================================
-// MONARCH Theme Configuration
+// AURORA v0.1.0
+// Theme Configuration
 // ===============================================
 
 export const theme = {
   colors: {
-    primary: "#0F172A",
-    secondary: "#1E293B",
-    accent: "#D4AF37",
+    primary: "#0B1F3A",
+    secondary: "#1D3557",
+    accent: "#0071E3",
+    accentSoft: "#65A9F3",
     background: "#F8FAFC",
     white: "#FFFFFF",
+    text: "#0F172A",
+    muted: "#64748B",
   },
 
   borderRadius: {
@@ -17,6 +21,6 @@ export const theme = {
   },
 
   shadow: {
-    card: "0 20px 60px rgba(15,23,42,.08)",
+    card: "0 20px 60px rgba(15, 23, 42, .08)",
   },
-};
+} as const;

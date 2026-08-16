@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { LoaderCircle, Send } from "lucide-react";
 
+import { company } from "@/config/company";
 import { leadConfig } from "@/config/leads";
 import { searchConfig } from "@/config/search";
 import { submitLead, type LeadPayload } from "@/lib/leadSubmission";
@@ -15,7 +16,7 @@ type LeadFormProps = {
 };
 
 const controlClass =
-  "mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 sm:mt-2 sm:h-12";
+  "mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-[#1D1D1F] outline-none transition placeholder:text-slate-400 focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/15 sm:mt-2 sm:h-12";
 
 export function LeadForm({
   className = "",
@@ -25,19 +26,22 @@ export function LeadForm({
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
-
   const [error, setError] = useState("");
 
   const isOnline = useOnlineStatus();
-
+  const isSubmissionConfigured = Boolean(company.googleAppsScriptUrl);
   const fields = leadConfig.fields;
+
+  const successMessage = isSubmissionConfigured
+    ? leadConfig.propertyEnquiry.successMessage
+    : `Thanks for exploring ${company.name}. This sample form is not connected to lead collection yet.`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formElement = event.currentTarget;
 
-    if (!isOnline) {
+    if (isSubmissionConfigured && !isOnline) {
       setStatus("error");
       setError(
         "You're currently offline. Please reconnect to the internet or contact us via WhatsApp."
@@ -62,16 +66,15 @@ export function LeadForm({
     setError("");
 
     try {
-  await submitLead(lead);
+      if (isSubmissionConfigured) {
+        await submitLead(lead);
+        showLeadSuccess(leadConfig.propertyEnquiry.successMessage);
+      }
 
-  showLeadSuccess(leadConfig.propertyEnquiry.successMessage);
-
-  formElement.reset();
-
-  window.location.reload();
-} catch (submissionError) {
+      formElement.reset();
+      setStatus("success");
+    } catch (submissionError) {
       setStatus("error");
-
       setError(
         submissionError instanceof Error
           ? submissionError.message
@@ -82,15 +85,16 @@ export function LeadForm({
 
   if (status === "success") {
     return (
-      <p className="rounded-xl bg-emerald-50 p-4 text-sm font-medium text-emerald-800">
-        {leadConfig.propertyEnquiry.successMessage}
-      </p>
+      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm leading-6 text-slate-700">
+        <p className="font-semibold text-[#1D1D1F]">Thank you.</p>
+        <p className="mt-1">{successMessage}</p>
+      </div>
     );
   }
 
   return (
     <form
-  className={`grid gap-3 sm:gap-4 sm:grid-cols-2 ${className}`}
+      className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${className}`}
       onSubmit={handleSubmit}
     >
       <label className="text-[13px] font-medium text-slate-700 sm:text-sm">
@@ -132,13 +136,8 @@ export function LeadForm({
 
       <label className="text-[13px] font-medium text-slate-700 sm:text-sm">
         {fields.budget.label}
-        <select
-          name="budget"
-          defaultValue=""
-          className={controlClass}
-        >
+        <select name="budget" defaultValue="" className={controlClass}>
           <option value="">Select budget</option>
-
           {searchConfig.budgets.map((item) => (
             <option key={item}>{item}</option>
           ))}
@@ -147,13 +146,8 @@ export function LeadForm({
 
       <label className="text-[13px] font-medium text-slate-700 sm:text-sm">
         {fields.propertyType.label}
-        <select
-          name="propertyType"
-          defaultValue=""
-          className={controlClass}
-        >
+        <select name="propertyType" defaultValue="" className={controlClass}>
           <option value="">Select property type</option>
-
           {searchConfig.propertyTypes.map((item) => (
             <option key={item}>{item}</option>
           ))}
@@ -162,29 +156,23 @@ export function LeadForm({
 
       <label className="text-[13px] font-medium text-slate-700 sm:text-sm">
         {fields.location.label}
-        <select
-          name="location"
-          defaultValue=""
-          className={controlClass}
-        >
+        <select name="location" defaultValue="" className={controlClass}>
           <option value="">Select location</option>
-
           {searchConfig.locations.map((item) => (
             <option key={item}>{item}</option>
           ))}
         </select>
       </label>
 
-                      <label className="text-[13px] font-medium text-slate-700 sm:col-span-2 sm:text-sm">
-          {fields.message.label}
-
-          <textarea
-            name="message"
-            rows={3}
-            placeholder={fields.message.placeholder}
-            className={`${controlClass} h-20 py-2.5 sm:h-auto sm:py-3`}
-          />
-        </label>
+      <label className="text-[13px] font-medium text-slate-700 sm:col-span-2">
+        {fields.message.label}
+        <textarea
+          name="message"
+          rows={3}
+          placeholder={fields.message.placeholder}
+          className={`${controlClass} h-24 resize-y py-2.5 sm:h-auto sm:py-3`}
+        />
+      </label>
 
       {status === "error" && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:col-span-2">
@@ -192,31 +180,25 @@ export function LeadForm({
         </div>
       )}
 
-      {!isOnline && (
+      {isSubmissionConfigured && !isOnline && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-800 sm:col-span-2">
-          📶 You're offline. Please reconnect to submit your enquiry.
+          You&apos;re offline. Please reconnect to submit your enquiry.
         </div>
       )}
 
       <Button
         type="submit"
-        disabled={!isOnline || status === "submitting"}
+        disabled={status === "submitting" || (isSubmissionConfigured && !isOnline)}
         className="sm:col-span-2 sm:justify-self-start"
       >
         {status === "submitting" ? (
           <>
-            <LoaderCircle
-              size={17}
-              className="mr-2 animate-spin"
-            />
+            <LoaderCircle size={17} className="mr-2 animate-spin" />
             Sending...
           </>
         ) : (
           <>
-            <Send
-              size={17}
-              className="mr-2"
-            />
+            <Send size={17} className="mr-2" />
             {submitLabel}
           </>
         )}
